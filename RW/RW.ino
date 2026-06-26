@@ -1,20 +1,18 @@
 
 #include <Wire.h>
 
- 
+//radiacao 1683
 void setup(void) {
   Serial.begin(9600);
   Wire.begin();
- 
-  Serial.print("Leitura: ");
-  Serial.println(readEEPROM(0b1010000, 0), DEC);
 
-  /*for(int i = 0; i < 8; i++){
+  for(int i = 0; i < 8; i++){
     byte deviceaddress = 0b1010000 + i;
     for(int j = 0; j < 256; j++){
       writeEEPROM(deviceaddress, j, 0b01010101);
     }
-  }*/
+  }
+  Serial.println();
   int errSum = 0;
   byte readByte;
   for(int i = 0; i < 8; i++){
