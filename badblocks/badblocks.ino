@@ -9,7 +9,7 @@ void setup(void) {
   for(int i = 0; i < 8; i++){
     byte deviceaddress = 0b1010000 + i;
     for(int j = 0; j < 256; j++){
-      writeEEPROM(deviceaddress, j, 0b01010101);
+      writeEEPROM(deviceaddress, j, 0b10101010);
     }
   }
   Serial.println();
@@ -19,7 +19,7 @@ void setup(void) {
     byte deviceaddress = 0b1010000 + i;
     for(int j = 0; j < 256; j++){
       readByte = readEEPROM(deviceaddress, j);
-      if(readByte != 85){errSum++;}
+      if(readByte != 170){errSum++;}
       Serial.print(readByte, DEC);
       Serial.print(" | ");
     }
@@ -30,12 +30,11 @@ void setup(void) {
   for(int i = 0; i < 8; i++){
     byte deviceaddress = 0b1010000 + i;
     for(int j = 0; j < 256; j++){
-      writeEEPROM(deviceaddress, j, 0b10101010);
+      writeEEPROM(deviceaddress, j, 0b01010101);
     }
   }
   Serial.println();
-  int errSum = 0;
-  byte readByte;
+  errSum = 0;
   for(int i = 0; i < 8; i++){
     byte deviceaddress = 0b1010000 + i;
     for(int j = 0; j < 256; j++){

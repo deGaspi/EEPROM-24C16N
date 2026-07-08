@@ -24,14 +24,7 @@ void setup(void) {
 
  
 void loop() {}
- 
-void writeEEPROM(int deviceaddress, byte eeaddress, byte data) {
-  Wire.beginTransmission(deviceaddress);
-  Wire.write(eeaddress);
-  Wire.write(data);
-  Wire.endTransmission();
-  delay(10);
-}
+
  
 byte readEEPROM(int deviceaddress, byte eeaddress) {
   Wire.beginTransmission(deviceaddress);
